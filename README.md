@@ -6,17 +6,20 @@
 
 <p>
   <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py"><img src="https://skillicons.dev/icons?i=py&theme=dark" width="44" height="44" alt="Python" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/tests/test_password_checker.py"><img src="https://skillicons.dev/icons?i=bash&theme=dark" width="44" height="44" alt="CLI" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker"><img src="https://skillicons.dev/icons?i=vscode&theme=dark" width="44" height="44" alt="VS Code" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker/commits/main"><img src="https://skillicons.dev/icons?i=git&theme=dark" width="44" height="44" alt="Git" /></a>&nbsp;
+  <a href="https://github.com/Leo-Galli/PasswordChecker/tree/main/website"><img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=dark" height="44" alt="Website" /></a>&nbsp;
+  <a href="https://github.com/Leo-Galli/PasswordChecker/actions"><img src="https://skillicons.dev/icons?i=githubactions&theme=dark" width="44" height="44" alt="CI" /></a>&nbsp;
   <a href="https://github.com/Leo-Galli/PasswordChecker"><img src="https://skillicons.dev/icons?i=github&theme=dark" width="44" height="44" alt="GitHub" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/Leo-Galli/PasswordChecker/actions/workflows/ci.yml"><img src="https://github.com/Leo-Galli/PasswordChecker/actions/workflows/ci.yml/badge.svg" alt="CI Checks" /></a>
 </p>
 
 </div>
 
 <br/>
 
-PasswordChecker è un programma Python da riga di comando che chiede all'utente di inserire una password e ripete la richiesta tramite un ciclo `while` finché non soddisfa tutti i criteri di validità richiesti. Nessuna dipendenza esterna: solo libreria standard Python.
+PasswordChecker è un programma Python da riga di comando che chiede all'utente di inserire una password e ripete la richiesta tramite un ciclo `while` finché non soddisfa tutti i criteri di validità richiesti. Nessuna dipendenza esterna nello script Python: solo libreria standard. Il repository include anche la guida [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md), i controlli automatici CI e un'interfaccia web pronta per Vercel in `website/`.
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
 
@@ -41,7 +44,7 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 - `len(s)`: controlla che la password raggiunga la lunghezza minima di 8 caratteri
 - `s.isdigit()`: verifica se un carattere della stringa è una cifra numerica
 - `s.isupper()`: verifica se un carattere della stringa è una lettera maiuscola
-- Modularità: ogni criterio è isolato in una funzione dedicata e testata con `unittest`
+- Modularità: ogni criterio è isolato in una funzione dedicata e documentata
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
 
@@ -49,16 +52,18 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=18&color=8FA3D9&center=true&vCenter=true&width=420&height=40&duration=1&pause=1000000&letterSpacing=6px&lines=STRUTTURA" alt="Struttura" /></p>
 
-| File / Funzione | Ruolo |
+| Percorso / Funzione | Ruolo |
 |---|---|
 | [password_checker.py](https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py) | Script principale con validazione e ciclo interattivo |
-| `ha_lunghezza_minima(password)` | Verifica `len(password) >= 8` |
+| [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md) | Spiegazione dettagliata del flusso e delle funzioni |
+| [.github/workflows/ci.yml](https://github.com/Leo-Galli/PasswordChecker/blob/main/.github/workflows/ci.yml) | Controlli automatici CI per Python e build del sito |
+| [website/](https://github.com/Leo-Galli/PasswordChecker/tree/main/website) | Web app interattiva pronta per il deploy su Vercel |
+| `ha_lunghezza_minima(password)` | Verifica `len(password) >= MIN_LENGTH` |
 | `contiene_numero(password)` | Verifica presenza di almeno una cifra con `isdigit()` |
 | `contiene_maiuscola(password)` | Verifica presenza di almeno una maiuscola con `isupper()` |
 | `verifica_password(password)` | Restituisce la lista dei criteri non soddisfatti |
 | `chiedi_password()` | Ciclo `while` che ripete l'input finché la password è valida |
-| `main()` | Avvia il programma da terminale |
-| [tests/test_password_checker.py](https://github.com/Leo-Galli/PasswordChecker/blob/main/tests/test_password_checker.py) | Test unitari per tutte le funzioni e il ciclo `while` |
+| `main()` | Avvia il programma e gestisce `KeyboardInterrupt` / `EOFError` |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
 
@@ -66,16 +71,20 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=18&color=8FA3D9&center=true&vCenter=true&width=420&height=40&duration=1&pause=1000000&letterSpacing=6px&lines=UTILIZZO" alt="Utilizzo" /></p>
 
+Avvio dello script Python:
+
 ```bash
 git clone https://github.com/Leo-Galli/PasswordChecker.git
 cd PasswordChecker
 python password_checker.py
 ```
 
-Esecuzione dei test unitari:
+Avvio locale del sito web:
 
 ```bash
-python -m unittest discover -s tests -v
+cd website
+npm install
+npm run dev
 ```
 
 Esempio di sessione:
@@ -99,7 +108,7 @@ Password valida! Impostazione completata.
 
 <p align="center">
   <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=220&height=40&duration=1&pause=1000000&background=2F3D63&lines=Codice+Sorgente" alt="Codice Sorgente" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/tests/test_password_checker.py"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=220&height=40&duration=1&pause=1000000&background=5A4A1E&lines=Test+Suite" alt="Test Suite" /></a>
+  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=220&height=40&duration=1&pause=1000000&background=5A4A1E&lines=Funzionamento" alt="Funzionamento" /></a>
 </p>
 
 <p align="center"><sub><i>Una password sicura inizia dal controllo giusto: semplice, leggibile, verificata.</i></sub></p>
