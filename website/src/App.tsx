@@ -41,16 +41,16 @@ const CONCEPTS = [
     icon: Hash,
     token: "s.isdigit()",
     title: "Presenza di una cifra",
-    signature: "if carattere.isdigit(): return True",
+    signature: "any(c.isdigit() for c in password)",
     description:
-      "Esamina ogni carattere e termina subito con True appena incontra una cifra numerica, evitando iterazioni inutili.",
+      "Esamina ogni carattere e si ferma subito a True appena incontra una cifra numerica, evitando iterazioni inutili.",
   },
   {
     id: "isupper",
     icon: CaseUpper,
     token: "s.isupper()",
     title: "Lettera maiuscola",
-    signature: "if carattere.isupper(): return True",
+    signature: "any(c.isupper() for c in password)",
     description:
       "Verifica che almeno un carattere appartenga alla classe maiuscola. Si combina con il ciclo while fino a esito positivo.",
   },
@@ -605,8 +605,7 @@ export function App() {
                 aria-live="polite"
               >
                 <p className="text-[#9aa6c2]">
-                  Criteri password: almeno {MIN_LENGTH} caratteri, almeno un numero, almeno una
-                  maiuscola.
+                  Criteri: almeno {MIN_LENGTH} caratteri, un numero, una maiuscola.
                 </p>
 
                 {attempts.length === 0 ? (
@@ -626,18 +625,11 @@ export function App() {
                           </span>
                         </p>
                         {attempt.isValid ? (
-                          <p className="text-[#45c48a]">
-                            Password valida! Impostazione completata.
-                          </p>
+                          <p className="text-[#45c48a]">Password valida!</p>
                         ) : (
-                          <div className="text-[#e06c75]">
-                            <p>Password non valida:</p>
-                            {attempt.errors.map((err) => (
-                              <p key={err} className="pl-3">
-                                - {err}
-                              </p>
-                            ))}
-                          </div>
+                          <p className="text-[#e06c75]">
+                            Password non valida: {attempt.errors.join(", ")}.
+                          </p>
                         )}
                       </div>
                     ))}

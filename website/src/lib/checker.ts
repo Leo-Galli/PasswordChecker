@@ -63,13 +63,13 @@ export function verificaPassword(password: string): CheckResult {
   const errors: string[] = [];
 
   if (!hasMinLength) {
-    errors.push(`deve contenere almeno ${MIN_LENGTH} caratteri`);
+    errors.push(`almeno ${MIN_LENGTH} caratteri`);
   }
   if (!hasDigit) {
-    errors.push("deve contenere almeno un numero");
+    errors.push("almeno un numero");
   }
   if (!hasUpper) {
-    errors.push("deve contenere almeno una lettera maiuscola");
+    errors.push("almeno una lettera maiuscola");
   }
 
   return {
@@ -83,70 +83,50 @@ export function verificaPassword(password: string): CheckResult {
   };
 }
 
-export const PYTHON_SOURCE = `"""Verifica la validità di una password secondo criteri minimi di sicurezza."""
-
+export const PYTHON_SOURCE = `# Verifica password: almeno 8 caratteri, un numero e una lettera maiuscola.
 MIN_LENGTH = 8
 
 
-def ha_lunghezza_minima(password: str, lunghezza_minima: int = MIN_LENGTH) -> bool:
-    """Restituisce True se la password ha almeno lunghezza_minima caratteri."""
-    return len(password) >= lunghezza_minima
+def ha_lunghezza_minima(password: str) -> bool:
+    return len(password) >= MIN_LENGTH
 
 
 def contiene_numero(password: str) -> bool:
-    """Restituisce True se la password contiene almeno una cifra."""
-    for carattere in password:
-        if carattere.isdigit():
-            return True
-    return False
+    return any(c.isdigit() for c in password)
 
 
 def contiene_maiuscola(password: str) -> bool:
-    """Restituisce True se la password contiene almeno una lettera maiuscola."""
-    for carattere in password:
-        if carattere.isupper():
-            return True
-    return False
+    return any(c.isupper() for c in password)
 
 
 def verifica_password(password: str) -> list[str]:
-    """Restituisce l'elenco dei requisiti non soddisfatti dalla password."""
-    errori: list[str] = []
-
+    errori = []
     if not ha_lunghezza_minima(password):
-        errori.append(f"deve contenere almeno {MIN_LENGTH} caratteri")
+        errori.append(f"almeno {MIN_LENGTH} caratteri")
     if not contiene_numero(password):
-        errori.append("deve contenere almeno un numero")
+        errori.append("almeno un numero")
     if not contiene_maiuscola(password):
-        errori.append("deve contenere almeno una lettera maiuscola")
-
+        errori.append("almeno una lettera maiuscola")
     return errori
 
 
 def chiedi_password() -> str:
-    """Continua a chiedere una password finché non soddisfa tutti i criteri."""
     while True:
         password = input("Inserisci una password: ")
         errori = verifica_password(password)
-
         if not errori:
             return password
-
-        print("Password non valida:")
-        for errore in errori:
-            print(f"  - {errore}")
-        print()
+        print("Password non valida: " + ", ".join(errori) + ".")
 
 
 def main() -> None:
-    """Avvia la verifica interattiva della password."""
-    print(f"Criteri password: almeno {MIN_LENGTH} caratteri, almeno un numero, almeno una maiuscola.\\n")
+    print(f"Criteri: almeno {MIN_LENGTH} caratteri, un numero, una maiuscola.")
     try:
         chiedi_password()
     except (KeyboardInterrupt, EOFError):
         print("\\nOperazione annullata.")
         return
-    print("Password valida! Impostazione completata.")
+    print("Password valida!")
 
 
 if __name__ == "__main__":
