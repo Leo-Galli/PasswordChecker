@@ -22,3 +22,17 @@ def contiene_maiuscola(password: str) -> bool:
         if carattere.isupper():
             return True
     return False
+
+
+def verifica_password(password: str) -> list[str]:
+    """Restituisce l'elenco dei requisiti non soddisfatti dalla password."""
+    errori: list[str] = []
+
+    if not ha_lunghezza_minima(password):
+        errori.append(f"deve contenere almeno {MIN_LENGTH} caratteri")
+    if not contiene_numero(password):
+        errori.append("deve contenere almeno un numero")
+    if not contiene_maiuscola(password):
+        errori.append("deve contenere almeno una lettera maiuscola")
+
+    return errori
