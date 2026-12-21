@@ -55,7 +55,7 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 | Percorso / Funzione | Ruolo |
 |---|---|
 | [password_checker.py](https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py) | Script principale con validazione e ciclo interattivo |
-| [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md) | Spiegazione completa del codice, del flusso, della web app e della CI |
+| [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md) | Spiegazione dettagliata dello script Python e del ciclo `while` |
 | [.github/workflows/ci.yml](https://github.com/Leo-Galli/PasswordChecker/blob/main/.github/workflows/ci.yml) | Controlli automatici CI per Python e build website |
 | [website/](https://github.com/Leo-Galli/PasswordChecker/tree/main/website) | Web app interattiva pubblicata su [password-checker.another-horizon.eu](https://password-checker.another-horizon.eu) |
 | `ha_lunghezza_minima(password)` | Verifica `len(password) >= MIN_LENGTH` |
@@ -75,6 +75,7 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 |---|---|
 | Ciclo `while` | [Python Docs — The `while` statement](https://docs.python.org/3/reference/compound_stmts.html#while) |
 | Lunghezza stringa `len(s)` | [Python Docs — Built-in Functions: `len()`](https://docs.python.org/3/library/functions.html#len) |
+| Verifica iterabile `any()` | [Python Docs — Built-in Functions: `any()`](https://docs.python.org/3/library/functions.html#any) |
 | Cifre numeriche `s.isdigit()` | [Python Docs — String Methods: `str.isdigit()`](https://docs.python.org/3/library/stdtypes.html#str.isdigit) |
 | Lettere maiuscole `s.isupper()` | [Python Docs — String Methods: `str.isupper()`](https://docs.python.org/3/library/stdtypes.html#str.isupper) |
 | Input da tastiera `input()` | [Python Docs — Built-in Functions: `input()`](https://docs.python.org/3/library/functions.html#input) |
@@ -109,16 +110,11 @@ npm run dev
 Esempio di sessione:
 
 ```text
-Criteri password: almeno 8 caratteri, almeno un numero, almeno una maiuscola.
-
+Criteri: almeno 8 caratteri, un numero, una maiuscola.
 Inserisci una password: ciao
-Password non valida:
-  - deve contenere almeno 8 caratteri
-  - deve contenere almeno un numero
-  - deve contenere almeno una lettera maiuscola
-
+Password non valida: almeno 8 caratteri, almeno un numero, almeno una lettera maiuscola.
 Inserisci una password: Password1
-Password valida! Impostazione completata.
+Password valida!
 ```
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
