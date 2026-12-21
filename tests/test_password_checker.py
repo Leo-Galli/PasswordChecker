@@ -45,7 +45,7 @@ class TestPasswordChecker(unittest.TestCase):
         self.assertEqual(len(verifica_password("sicura12")), 1)
         self.assertEqual(len(verifica_password("Sic1")), 1)
 
-    @patch("builtins.input", side_effect=["debole", "SoloLettere", "Senzamaiusc1", "Valida123"])
+    @patch("builtins.input", side_effect=["debole", "SoloLettere", "senzamaiusc1", "Valida123"])
     def test_chiedi_password_ripete_fino_a_valida(self, mock_input) -> None:
         buffer = io.StringIO()
         with redirect_stdout(buffer):
