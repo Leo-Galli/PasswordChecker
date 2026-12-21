@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CaseUpper,
@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { CharMatrix } from "./components/CharMatrix";
+import { ContributorsPage } from "./components/ContributorsPage";
 import { PythonCode } from "./components/PythonCode";
 import {
   type LoopAttempt,
@@ -55,13 +56,53 @@ const CONCEPTS = [
   },
 ] as const;
 
+type RoutePath = "/" | "/contributors";
+
+function getCurrentRoute(): RoutePath {
+  if (typeof window === "undefined") return "/";
+  const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
+  return normalized === "/contributors" ? "/contributors" : "/";
+}
+
 export function App() {
+  const [route, setRoute] = useState<RoutePath>(getCurrentRoute);
   const [password, setPassword] = useState("");
   const [revealed, setRevealed] = useState(true);
   const [attempts, setAttempts] = useState<LoopAttempt[]>([]);
   const [loopDone, setLoopDone] = useState(false);
   const nextIdRef = useRef(1);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function handlePopState() {
+      setRoute(getCurrentRoute());
+    }
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      route === "/contributors"
+        ? "Contributors — PasswordChecker"
+        : "PasswordChecker — Validatore Python Interattivo";
+  }, [route]);
+
+  function navigateTo(nextRoute: RoutePath, hash?: string) {
+    const targetUrl = hash ? `${nextRoute}#${hash}` : nextRoute;
+    if (window.location.pathname !== nextRoute || (hash && window.location.hash !== `#${hash}`)) {
+      window.history.pushState({}, "", targetUrl);
+    }
+    setRoute(nextRoute);
+
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   const result = verificaPassword(password);
   const passedCount =
@@ -145,16 +186,20 @@ export function App() {
   return (
     <div className="min-h-svh flex flex-col">
       <a
-        href="#validatore"
+        href={route === "/contributors" ? "#contributors" : "#validatore"}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#141926] focus:px-4 focus:py-2 focus:text-sm focus:text-[#e8ecf5] focus:ring-2 focus:ring-[#8fa3d9]"
       >
-        Vai al validatore
+        Vai al contenuto principale
       </a>
 
       <header className="sticky top-0 z-40 border-b border-[#8fa3d9]/12 bg-[#080a0f]/82 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <a
-            href="#validatore"
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo("/");
+            }}
             className="interactive-control inline-flex items-center gap-2.5 rounded-md py-1 text-[#e8ecf5] hover:opacity-90"
             translate="no"
           >
@@ -172,22 +217,53 @@ export function App() {
 
           <nav aria-label="Navigazione principale" className="flex items-center gap-1 sm:gap-2">
             <a
-              href="#validatore"
-              className="interactive-control rounded-md px-2.5 py-1.5 text-sm text-[#9aa6c2] hover:bg-[#141926] hover:text-[#e8ecf5]"
+              href="/#validatore"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo("/", "validatore");
+              }}
+              className={`interactive-control rounded-md px-2.5 py-1.5 text-sm ${
+                route === "/"
+                  ? "text-[#e8ecf5] hover:bg-[#141926]"
+                  : "text-[#9aa6c2] hover:bg-[#141926] hover:text-[#e8ecf5]"
+              }`}
             >
               Validatore
             </a>
             <a
-              href="#concetti"
+              href="/#concetti"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo("/", "concetti");
+              }}
               className="interactive-control hidden rounded-md px-2.5 py-1.5 text-sm text-[#9aa6c2] hover:bg-[#141926] hover:text-[#e8ecf5] sm:inline-block"
             >
               Logica
             </a>
             <a
-              href="#sorgente"
+              href="/#sorgente"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo("/", "sorgente");
+              }}
               className="interactive-control hidden rounded-md px-2.5 py-1.5 text-sm text-[#9aa6c2] hover:bg-[#141926] hover:text-[#e8ecf5] sm:inline-block"
             >
               Codice
+            </a>
+            <a
+              href="/contributors"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo("/contributors");
+              }}
+              aria-current={route === "/contributors" ? "page" : undefined}
+              className={`interactive-control rounded-md px-2.5 py-1.5 text-sm ${
+                route === "/contributors"
+                  ? "bg-[#141926] text-[#e8ecf5]"
+                  : "text-[#9aa6c2] hover:bg-[#141926] hover:text-[#e8ecf5]"
+              }`}
+            >
+              Contributors
             </a>
             <a
               href={REPO_URL}
@@ -203,6 +279,10 @@ export function App() {
       </header>
 
       <main className="flex-1">
+        {route === "/contributors" ? (
+          <ContributorsPage onNavigateHome={() => navigateTo("/")} />
+        ) : (
+        <>
         <section
           id="validatore"
           className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16"
@@ -210,11 +290,6 @@ export function App() {
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left column: editorial intro & quick examples */}
             <div className="reveal-1 space-y-6 lg:col-span-5 lg:pt-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#8fa3d9]/22 bg-[#0e121b] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8fa3d9]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#c9a227]" aria-hidden="true" />
-                <span>Python Standard Library</span>
-              </div>
-
               <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-[#e8ecf5] sm:text-5xl">
                 Verifica ogni carattere prima del via.
               </h1>
@@ -620,50 +695,162 @@ export function App() {
 
           <PythonCode />
         </section>
+        </>
+        )}
       </main>
 
-      <footer className="border-t border-[#8fa3d9]/12 bg-[#080a0f]/80">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[#667391] sm:flex-row sm:items-center sm:px-8">
-          <p className="font-mono">
-            <span className="text-[#9aa6c2]" translate="no">
-              PasswordChecker
-            </span>{" "}
-            — Licenza MIT
-          </p>
+      <footer className="bg-[#080a0f]/90">
+        <div className="hairline-divider" aria-hidden="true" />
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-3 sm:col-span-2">
+              <a
+                href="/"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateTo("/");
+                }}
+                className="interactive-control inline-flex items-center gap-2.5 rounded-md text-[#e8ecf5] hover:opacity-90"
+                translate="no"
+              >
+                <img
+                  src="/favicon.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="h-6 w-6 shrink-0"
+                />
+                <span className="font-['Bricolage_Grotesque'] text-base font-semibold tracking-tight">
+                  PasswordChecker
+                </span>
+              </a>
+              <p className="max-w-sm text-sm leading-relaxed text-[#9aa6c2]">
+                Validatore di password con ciclo{" "}
+                <code className="text-[#dce4f8]" translate="no">
+                  while
+                </code>{" "}
+                e metodi stringa nativi di Python, accompagnato da interfaccia web
+                interattiva.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono">
-            <a
-              href={`${REPO_URL}/blob/main/FUNZIONAMENTO.md`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive-control hover:text-[#e8ecf5]"
-            >
-              Funzionamento
-            </a>
-            <a
-              href={`${REPO_URL}/actions/workflows/ci.yml`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive-control hover:text-[#e8ecf5]"
-            >
-              CI Checks
-            </a>
-            <a
-              href={`${REPO_URL}/blob/main/LICENSE`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive-control hover:text-[#e8ecf5]"
-            >
-              Licenza
-            </a>
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive-control hover:text-[#e8ecf5]"
-            >
-              GitHub
-            </a>
+            <div className="space-y-3">
+              <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#8fa3d9]">
+                Progetto
+              </h2>
+              <ul className="space-y-2 text-sm text-[#9aa6c2]">
+                <li>
+                  <a
+                    href="/#validatore"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo("/", "validatore");
+                    }}
+                    className="interactive-control hover:text-[#e8ecf5]"
+                  >
+                    Validatore
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#concetti"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo("/", "concetti");
+                    }}
+                    className="interactive-control hover:text-[#e8ecf5]"
+                  >
+                    Logica
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#sorgente"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo("/", "sorgente");
+                    }}
+                    className="interactive-control hover:text-[#e8ecf5]"
+                  >
+                    Codice Sorgente
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/contributors"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo("/contributors");
+                    }}
+                    className="interactive-control hover:text-[#e8ecf5]"
+                  >
+                    Contributors
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#8fa3d9]">
+                Risorse
+              </h2>
+              <ul className="space-y-2 text-sm text-[#9aa6c2]">
+                <li>
+                  <a
+                    href={`${REPO_URL}/blob/main/FUNZIONAMENTO.md`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="interactive-control inline-flex items-center gap-1 hover:text-[#e8ecf5]"
+                  >
+                    <span>Funzionamento</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#667391]" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${REPO_URL}/actions/workflows/ci.yml`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="interactive-control inline-flex items-center gap-1 hover:text-[#e8ecf5]"
+                  >
+                    <span>CI Checks</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#667391]" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${REPO_URL}/blob/main/LICENSE`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="interactive-control inline-flex items-center gap-1 hover:text-[#e8ecf5]"
+                  >
+                    <span>Licenza MIT</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#667391]" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="interactive-control inline-flex items-center gap-1 hover:text-[#e8ecf5]"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#667391]" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#8fa3d9]/12 pt-6 font-mono text-xs text-[#667391] sm:flex-row sm:items-center">
+            <p>
+              <span className="text-[#9aa6c2]" translate="no">
+                Leo-Galli/PasswordChecker
+              </span>{" "}
+              — Licenza MIT
+            </p>
+            <p>Ogni controllo una funzione, ogni errore un messaggio chiaro.</p>
           </div>
         </div>
       </footer>

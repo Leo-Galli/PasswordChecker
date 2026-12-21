@@ -139,6 +139,10 @@ code, pre, .font-mono {
   .interactive-control {
     transition-duration: 0ms;
   }
+
+  .animate-spin {
+    animation: none;
+  }
 }
 
 /* Custom subtle scrollbar for code blocks */
