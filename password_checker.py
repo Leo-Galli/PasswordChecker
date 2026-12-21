@@ -55,8 +55,12 @@ def chiedi_password() -> str:
 
 def main() -> None:
     """Avvia la verifica interattiva della password."""
-    print("Criteri password: almeno 8 caratteri, almeno un numero, almeno una maiuscola.\n")
-    chiedi_password()
+    print(f"Criteri password: almeno {MIN_LENGTH} caratteri, almeno un numero, almeno una maiuscola.\n")
+    try:
+        chiedi_password()
+    except (KeyboardInterrupt, EOFError):
+        print("\nOperazione annullata.")
+        return
     print("Password valida! Impostazione completata.")
 
 
