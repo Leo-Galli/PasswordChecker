@@ -14,3 +14,11 @@ def contiene_numero(password: str) -> bool:
         if carattere.isdigit():
             return True
     return False
+
+
+def contiene_maiuscola(password: str) -> bool:
+    """Restituisce True se la password contiene almeno una lettera maiuscola."""
+    for carattere in password:
+        if carattere.isupper():
+            return True
+    return False
