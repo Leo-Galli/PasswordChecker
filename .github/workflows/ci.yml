@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python script
+        run: python -m py_compile password_checker.py
+
+      - name: Verify validation logic
+        run: |
+          python -c "
+          import password_checker as pc
+          assert not pc.ha_lunghezza_minima('')
+          assert not pc.ha_lunghezza_minima('Ab1cdef')
+          assert pc.ha_lunghezza_minima('Ab1cdefg')
+          assert not pc.contiene_numero('SoloLettere')
+          assert pc.contiene_numero('Password1')
+          assert not pc.contiene_maiuscola('password123')
+          assert pc.contiene_maiuscola('Password123')
+          assert pc.verifica_password('Password1') == []
+          assert len(pc.verifica_password('abc')) == 3
+          assert len(pc.verifica_password('SoloLettere')) == 1
+          assert len(pc.verifica_password('senzamaiusc1')) == 1
+          print('All validation assertions passed.')
+          "
+
+      - name: Verify interactive loop and EOF handling
+        run: |
+          printf 'ciao\nSoloLettere\nsenzamaiusc1\nPassword1\n' | python password_checker.py | grep -q "Password valida!"
+          printf 'ciao\n' | python password_checker.py | grep -q "Operazione annullata."
+
+  website:
+    name: Website Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build production bundle
+        run: npm run build
