@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://github.com/Leo-Galli/PasswordChecker"><img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0b0d12,55:161b2b,100:2f3d63&text=PasswordChecker&fontColor=e6e9f2&fontSize=56&fontAlignY=45&animation=twinkling" alt="PasswordChecker" width="100%" /></a>
+<a href="https://password-checker.another-horizon.eu"><img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0b0d12,55:161b2b,100:2f3d63&text=PasswordChecker&fontColor=e6e9f2&fontSize=56&fontAlignY=45&animation=twinkling" alt="PasswordChecker" width="100%" /></a>
 
 <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=16&color=8FA3D9&center=true&vCenter=true&width=560&height=34&duration=2800&pause=1200&lines=Controlla.+Valida.+Proteggi.;Almeno+8+caratteri+minimi;Almeno+una+cifra+numerica;Almeno+una+lettera+maiuscola" alt="Controlla. Valida. Proteggi." />
 
 <p>
   <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py"><img src="https://skillicons.dev/icons?i=py&theme=dark" width="44" height="44" alt="Python" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker/tree/main/website"><img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=dark" height="44" alt="Website" /></a>&nbsp;
+  <a href="https://password-checker.another-horizon.eu"><img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=dark" height="44" alt="Website" /></a>&nbsp;
   <a href="https://github.com/Leo-Galli/PasswordChecker/actions"><img src="https://skillicons.dev/icons?i=githubactions&theme=dark" width="44" height="44" alt="CI" /></a>&nbsp;
   <a href="https://github.com/Leo-Galli/PasswordChecker"><img src="https://skillicons.dev/icons?i=github&theme=dark" width="44" height="44" alt="GitHub" /></a>
 </p>
@@ -19,7 +19,7 @@
 
 <br/>
 
-PasswordChecker è un programma Python da riga di comando che chiede all'utente di inserire una password e ripete la richiesta tramite un ciclo `while` finché non soddisfa tutti i criteri di validità richiesti. Nessuna dipendenza esterna nello script Python: solo libreria standard. Il repository include anche la guida [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md), i controlli automatici CI e un'interfaccia web pronta per Vercel in `website/`.
+PasswordChecker è un programma Python da riga di comando che chiede all'utente di inserire una password e ripete la richiesta tramite un ciclo `while` finché non soddisfa tutti i criteri di validità richiesti. Nessuna dipendenza esterna nello script Python: solo libreria standard. È disponibile online su **[password-checker.another-horizon.eu](https://password-checker.another-horizon.eu)** e documentato nel dettaglio in [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md).
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
 
@@ -55,9 +55,9 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 | Percorso / Funzione | Ruolo |
 |---|---|
 | [password_checker.py](https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py) | Script principale con validazione e ciclo interattivo |
-| [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md) | Spiegazione dettagliata del flusso e delle funzioni |
-| [.github/workflows/ci.yml](https://github.com/Leo-Galli/PasswordChecker/blob/main/.github/workflows/ci.yml) | Controlli automatici CI per Python e build del sito |
-| [website/](https://github.com/Leo-Galli/PasswordChecker/tree/main/website) | Web app interattiva pronta per il deploy su Vercel |
+| [FUNZIONAMENTO.md](https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md) | Spiegazione completa del codice, del flusso, della web app e della CI |
+| [.github/workflows/ci.yml](https://github.com/Leo-Galli/PasswordChecker/blob/main/.github/workflows/ci.yml) | Controlli automatici CI per Python e build website |
+| [website/](https://github.com/Leo-Galli/PasswordChecker/tree/main/website) | Web app interattiva pubblicata su [password-checker.another-horizon.eu](https://password-checker.another-horizon.eu) |
 | `ha_lunghezza_minima(password)` | Verifica `len(password) >= MIN_LENGTH` |
 | `contiene_numero(password)` | Verifica presenza di almeno una cifra con `isdigit()` |
 | `contiene_maiuscola(password)` | Verifica presenza di almeno una maiuscola con `isupper()` |
@@ -69,7 +69,26 @@ PasswordChecker è un programma Python da riga di comando che chiede all'utente 
 
 <br/>
 
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=18&color=8FA3D9&center=true&vCenter=true&width=420&height=40&duration=1&pause=1000000&letterSpacing=6px&lines=MANUALI+DI+RIFERIMENTO" alt="Manuali di riferimento" /></p>
+
+| Argomento della traccia | Documentazione ufficiale |
+|---|---|
+| Ciclo `while` | [Python Docs — The `while` statement](https://docs.python.org/3/reference/compound_stmts.html#while) |
+| Lunghezza stringa `len(s)` | [Python Docs — Built-in Functions: `len()`](https://docs.python.org/3/library/functions.html#len) |
+| Cifre numeriche `s.isdigit()` | [Python Docs — String Methods: `str.isdigit()`](https://docs.python.org/3/library/stdtypes.html#str.isdigit) |
+| Lettere maiuscole `s.isupper()` | [Python Docs — String Methods: `str.isupper()`](https://docs.python.org/3/library/stdtypes.html#str.isupper) |
+| Input da tastiera `input()` | [Python Docs — Built-in Functions: `input()`](https://docs.python.org/3/library/functions.html#input) |
+| Stampa a schermo `print()` | [Python Docs — Built-in Functions: `print()`](https://docs.python.org/3/library/functions.html#print) |
+| Gestione `EOFError` e `KeyboardInterrupt` | [Python Docs — Built-in Exceptions](https://docs.python.org/3/library/exceptions.html#EOFError) |
+| Stringhe e basi di Python | [Python Tutorial — Text](https://docs.python.org/3/tutorial/introduction.html#text) |
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:0b0d12,35:8fa3d9,70:c9a227,100:0b0d12" width="100%" alt="" />
+
+<br/>
+
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=18&color=8FA3D9&center=true&vCenter=true&width=420&height=40&duration=1&pause=1000000&letterSpacing=6px&lines=UTILIZZO" alt="Utilizzo" /></p>
+
+Demo online: **[https://password-checker.another-horizon.eu](https://password-checker.another-horizon.eu)**
 
 Avvio dello script Python:
 
@@ -107,8 +126,9 @@ Password valida! Impostazione completata.
 <br/>
 
 <p align="center">
-  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=220&height=40&duration=1&pause=1000000&background=2F3D63&lines=Codice+Sorgente" alt="Codice Sorgente" /></a>&nbsp;
-  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=220&height=40&duration=1&pause=1000000&background=5A4A1E&lines=Funzionamento" alt="Funzionamento" /></a>
+  <a href="https://password-checker.another-horizon.eu"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=200&height=40&duration=1&pause=1000000&background=2F3D63&lines=Sito+Web" alt="Sito Web" /></a>&nbsp;
+  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/FUNZIONAMENTO.md"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=200&height=40&duration=1&pause=1000000&background=5A4A1E&lines=Funzionamento" alt="Funzionamento" /></a>&nbsp;
+  <a href="https://github.com/Leo-Galli/PasswordChecker/blob/main/password_checker.py"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=14&color=F8FAFC&center=true&vCenter=true&width=200&height=40&duration=1&pause=1000000&background=1F2A44&lines=Codice+Sorgente" alt="Codice Sorgente" /></a>
 </p>
 
 <p align="center"><sub><i>Una password sicura inizia dal controllo giusto: semplice, leggibile, verificata.</i></sub></p>
