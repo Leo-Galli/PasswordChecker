@@ -36,3 +36,18 @@ def verifica_password(password: str) -> list[str]:
         errori.append("deve contenere almeno una lettera maiuscola")
 
     return errori
+
+
+def chiedi_password() -> str:
+    """Continua a chiedere una password finché non soddisfa tutti i criteri."""
+    while True:
+        password = input("Inserisci una password: ")
+        errori = verifica_password(password)
+
+        if not errori:
+            return password
+
+        print("Password non valida:")
+        for errore in errori:
+            print(f"  - {errore}")
+        print()
