@@ -51,3 +51,14 @@ def chiedi_password() -> str:
         for errore in errori:
             print(f"  - {errore}")
         print()
+
+
+def main() -> None:
+    """Avvia la verifica interattiva della password."""
+    print("Criteri password: almeno 8 caratteri, almeno un numero, almeno una maiuscola.\n")
+    chiedi_password()
+    print("Password valida! Impostazione completata.")
+
+
+if __name__ == "__main__":
+    main()
