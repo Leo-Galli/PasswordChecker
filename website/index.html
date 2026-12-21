@@ -3,21 +3,139 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a0f" />
+    <title>PasswordChecker — Validatore Password Python Interattivo</title>
     <meta
       name="description"
-      content="Interfaccia web interattiva per PasswordChecker: verifica lunghezza minima, presenza di cifre e lettere maiuscole con simulazione del ciclo while Python."
+      content="Verifica in tempo reale se una password rispetta i criteri minimi (almeno 8 caratteri, un numero e una lettera maiuscola) con simulazione del ciclo while Python e codice sorgente commentato."
     />
+    <meta
+      name="keywords"
+      content="password checker, validatore password, Python, ciclo while, len, isdigit, isupper, sicurezza password, validazione stringa"
+    />
+    <meta name="author" content="Leo-Galli" />
+    <meta name="application-name" content="PasswordChecker" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#080a0f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="canonical" href="https://password-checker.another-horizon.eu/" />
+    <link rel="alternate" hreflang="it" href="https://password-checker.another-horizon.eu/" />
+    <link rel="alternate" hreflang="x-default" href="https://password-checker.another-horizon.eu/" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="PasswordChecker" />
+    <meta
+      property="og:title"
+      content="PasswordChecker — Validatore Password Python Interattivo"
+    />
+    <meta
+      property="og:description"
+      content="Verifica in tempo reale lunghezza minima, cifra numerica e lettera maiuscola con simulazione del ciclo while Python."
+    />
+    <meta property="og:url" content="https://password-checker.another-horizon.eu/" />
+    <meta
+      property="og:image"
+      content="https://password-checker.another-horizon.eu/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Anteprima di PasswordChecker con le regole len(s) >= 8, s.isdigit() e s.isupper()"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="PasswordChecker — Validatore Password Python Interattivo"
+    />
+    <meta
+      name="twitter:description"
+      content="Verifica in tempo reale lunghezza minima, cifra numerica e lettera maiuscola con simulazione del ciclo while Python."
+    />
+    <meta
+      name="twitter:image"
+      content="https://password-checker.another-horizon.eu/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Anteprima di PasswordChecker con le regole len(s) >= 8, s.isdigit() e s.isupper()"
+    />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>PasswordChecker — Validatore Python Interattivo</title>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "PasswordChecker",
+            "url": "https://password-checker.another-horizon.eu/",
+            "inLanguage": "it-IT",
+            "description": "Validatore di password interattivo con ciclo while, len(), isdigit() e isupper() in Python."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "PasswordChecker",
+            "url": "https://password-checker.another-horizon.eu/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "All",
+            "inLanguage": "it-IT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Leo-Galli",
+              "url": "https://github.com/Leo-Galli"
+            },
+            "license": "https://opensource.org/licenses/MIT",
+            "image": "https://password-checker.another-horizon.eu/og-image.png",
+            "description": "Interfaccia web interattiva che verifica lunghezza minima (8 caratteri), presenza di cifre e lettere maiuscole simulando password_checker.py."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PasswordChecker",
+            "codeRepository": "https://github.com/Leo-Galli/PasswordChecker",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "url": "https://password-checker.another-horizon.eu/"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <div style="padding: 2rem; font-family: sans-serif; color: #e8ecf5; background: #080a0f;">
+        <h1>PasswordChecker</h1>
+        <p>
+          Verifica in tempo reale se una password ha almeno 8 caratteri, un numero e una lettera
+          maiuscola. Abilita JavaScript per usare il validatore interattivo oppure consulta il codice
+          sorgente su https://github.com/Leo-Galli/PasswordChecker.
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -64,6 +64,33 @@ function getCurrentRoute(): RoutePath {
   return normalized === "/contributors" ? "/contributors" : "/";
 }
 
+const SITE_URL = "https://password-checker.another-horizon.eu";
+
+const ROUTE_SEO: Record<
+  RoutePath,
+  { title: string; description: string; canonical: string }
+> = {
+  "/": {
+    title: "PasswordChecker — Validatore Password Python Interattivo",
+    description:
+      "Verifica in tempo reale se una password rispetta i criteri minimi (almeno 8 caratteri, un numero e una lettera maiuscola) con simulazione del ciclo while Python e codice sorgente commentato.",
+    canonical: `${SITE_URL}/`,
+  },
+  "/contributors": {
+    title: "Contributors — PasswordChecker",
+    description:
+      "Elenco aggiornato dei contributor del repository Leo-Galli/PasswordChecker recuperato in tempo reale da GitHub API.",
+    canonical: `${SITE_URL}/contributors`,
+  },
+};
+
+function setMetaContent(selector: string, attribute: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute(attribute, value);
+  }
+}
+
 export function App() {
   const [route, setRoute] = useState<RoutePath>(getCurrentRoute);
   const [password, setPassword] = useState("");
@@ -82,10 +109,17 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title =
-      route === "/contributors"
-        ? "Contributors — PasswordChecker"
-        : "PasswordChecker — Validatore Python Interattivo";
+    const seo = ROUTE_SEO[route];
+    document.title = seo.title;
+    setMetaContent('meta[name="description"]', "content", seo.description);
+    setMetaContent('link[rel="canonical"]', "href", seo.canonical);
+    setMetaContent('link[rel="alternate"][hreflang="it"]', "href", seo.canonical);
+    setMetaContent('link[rel="alternate"][hreflang="x-default"]', "href", seo.canonical);
+    setMetaContent('meta[property="og:title"]', "content", seo.title);
+    setMetaContent('meta[property="og:description"]', "content", seo.description);
+    setMetaContent('meta[property="og:url"]', "content", seo.canonical);
+    setMetaContent('meta[name="twitter:title"]', "content", seo.title);
+    setMetaContent('meta[name="twitter:description"]', "content", seo.description);
   }, [route]);
 
   function navigateTo(nextRoute: RoutePath, hash?: string) {
